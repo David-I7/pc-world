@@ -1,6 +1,6 @@
 from django.shortcuts import render
-from ...models import Categorie
-from ...utils.produse.listare_produse import COLOANE_SORTARE_COMUNE, proceseaza_listare_produse
+from app.models import Categorie
+from app.utils.produse import COLOANE_SORTARE_COMUNE, proceseaza_listare_produse
 
 
 def handler(request, nume_categorie):

@@ -221,7 +221,7 @@ class Promotie(models.Model):
                     )
                 ]  
     
-    class TIP_DISCOUNT(models.TextChoices):
+    class TipDiscount(models.TextChoices):
         PROCENT = 'PROC','Procentual'
         SUMA = 'SUMA','Suma fixa'
     
@@ -229,7 +229,7 @@ class Promotie(models.Model):
     descriere = models.TextField()
     data_inceput = models.DateTimeField()
     data_sfarsit = models.DateTimeField()
-    tip_discount = models.CharField(max_length=4, choices=TIP_DISCOUNT.choices, default=TIP_DISCOUNT.PROCENT)
+    tip_discount = models.CharField(max_length=4, choices=TipDiscount.choices, default=TipDiscount.PROCENT)
     discount = models.PositiveIntegerField(help_text="Daca tipul de discount este procentual, valoarea trebuie sa fie intre 1 si 100. Altfel, valoarea trebuie sa fie mai mare sau egala cu 0.")
     produse = models.ManyToManyField(Produs, related_name='promotii', blank=True)
     

@@ -1,5 +1,5 @@
-from ...models import Produs, Laptop, PlacaVideo, Procesor
-from .unitati_produse import normalizeaza_unitate, UNITATI_PRODUSE, UNITATI
+from app.models import Produs, Laptop, PlacaVideo, Procesor
+from .afisare_produse import normalizeaza_unitate, UNITATI_PRODUSE, UNITATI
 
 def genereaza_specificatii_cheie(produs):
   specificatii = []

@@ -1,6 +1,6 @@
-from .unitati_produse import UNITATI_PRODUSE, normalizeaza_unitate, UNITATI
+from .afisare_produse import UNITATI_PRODUSE, normalizeaza_unitate, UNITATI
 
-from ...models import Laptop
+from app.models import Laptop
 import re
 
 def get_brand_procesor(laptop):

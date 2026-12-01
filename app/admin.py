@@ -94,9 +94,9 @@ class PromotieAdmin(admin.ModelAdmin):
       
     @admin.display(description='Discount')
     def discount_formatat(self, obj):
-        if obj.tip_discount == Promotie.TIP_DISCOUNT.PROCENT:
+        if obj.tip_discount == Promotie.TipDiscount.PROCENT:
             return f"{obj.discount}%"
-        elif obj.tip_discount == Promotie.TIP_DISCOUNT.SUMA:
+        elif obj.tip_discount == Promotie.TipDiscount.SUMA:
             return f"{obj.discount} RON"
         else:
             return "N/A"
