@@ -2,13 +2,14 @@ from django.db.models import Sum
 from django.shortcuts import render
 
 from app.models import Procesor
-from app.utils.produse import COLOANE_SORTARE_PROCESOR, proceseaza_detaliu_produs, proceseaza_listare_produse, prefetch_promotii_active
+from app.utils.produse import COLOANE_SORTARE_PROCESOR, ProcesorFilterForm, proceseaza_detaliu_produs, proceseaza_listare_produse, prefetch_promotii_active
 
 def handler(request):
     context = proceseaza_listare_produse(
         request,
         Procesor.objects.all(),
         COLOANE_SORTARE_PROCESOR,
+        ProcesorFilterForm,
     )
     context.update({
         'titlu_pagina': 'Procesoare',

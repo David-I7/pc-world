@@ -1,7 +1,7 @@
 from django.db.models import Sum
 from django.shortcuts import render
 
-from app.utils.produse import COLOANE_SORTARE_LAPTOP, prefetch_promotii_active, proceseaza_detaliu_produs, proceseaza_listare_produse
+from app.utils.produse import COLOANE_SORTARE_LAPTOP, prefetch_promotii_active, proceseaza_detaliu_produs, proceseaza_listare_produse, LaptopFilterForm
 from app.models import Laptop
 
 def handler(request):
@@ -9,6 +9,7 @@ def handler(request):
         request,
         Laptop.objects.all(),
         COLOANE_SORTARE_LAPTOP,
+        LaptopFilterForm
     )
     context.update({
         'titlu_pagina': 'Laptopuri',

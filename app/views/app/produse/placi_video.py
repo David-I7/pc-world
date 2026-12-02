@@ -1,7 +1,7 @@
 from django.db.models import Sum
 from django.shortcuts import render
 
-from app.utils.produse import COLOANE_SORTARE_PLACA_VIDEO, prefetch_promotii_active, proceseaza_detaliu_produs, proceseaza_listare_produse
+from app.utils.produse import COLOANE_SORTARE_PLACA_VIDEO, PlacaVideoFilterForm, prefetch_promotii_active, proceseaza_detaliu_produs, proceseaza_listare_produse
 from app.models import PlacaVideo
 
 
@@ -10,6 +10,7 @@ def handler(request):
         request,
         PlacaVideo.objects.all(),
         COLOANE_SORTARE_PLACA_VIDEO,
+        PlacaVideoFilterForm,
     )
     context.update({
         'titlu_pagina': 'Plăci Video',

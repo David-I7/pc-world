@@ -1,0 +1,78 @@
+<aside class="catalog__sidebar" aria-label="Filtrare produse">
+  <form method="get" class="filter-form" id="filter-form">
+    <div class="filter-form__header">
+      <div class="filter-form__header-title">
+        <h3 class="filter-form__title">Filtre</h3>
+        {% if form_filtrare.has_active_filters %}
+        <span class="filter-section__dot" aria-label="Filtru activ"></span>
+        {% endif %}
+      </div>
+    </div>
+
+    <input type="hidden" name="col" value="{{ current_col }}" />
+    <input type="hidden" name="sort" value="{{ current_sort }}" />
+
+    {% for tag in active_tags %}
+    <input type="hidden" name="tag" value="{{ tag }}" />
+    {% endfor %}
+
+    {% if form_filtrare.non_field_errors %}
+    <div class="messages filter-form__non-field-errors" role="alert">
+      {% for error in form_filtrare.non_field_errors %}
+      <p class="message error">{{ error }}</p>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% for section in form_filtrare.get_fieldsets %}
+      <fieldset class="filter-form-section">
+        <legend class="screen-reader-only">{{ section.title }}</legend>
+        <details class="filter-section"{% if section.has_active or section.has_errors %} open{% endif %}>
+          <summary class="filter-section__summary">
+            <span class="filter-section__title">
+              {{ section.title }}
+              {% if section.has_active %}
+              <span class="filter-section__dot" aria-label="Filtru activ"></span>
+              {% endif %}
+            </span>
+            <span class="filter-section__chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="filter-section__body">
+            {% for field in section.fields %}
+            <div class="filter-section__field{% if field.errors %} filter-section__field--error{% endif %}">
+              <label class="filter-section__label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+              <div class="messages" role="alert">
+                {% for error in field.errors %}
+                <p class="message-text-only error">{{ error }}</p>
+                {% endfor %}
+              </div>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+        </details>
+      </fieldset>
+    {% endfor %}
+
+
+    <div class="filter-form__actions">
+      <button type="submit" class="button button--primary button--sm filter-form__btn">Aplică filtrele</button>
+      <button class="button button--outline button--sm filter-form__btn">Resetează filtrele</a>
+    </div>
+  </form>
+
+  {% comment %} <dialog id="reset-filtre-dialog" class="filter-reset-dialog" aria-labelledby="reset-filtre-title">
+    <div class="filter-reset-dialog__content">
+      <h3 id="reset-filtre-title" class="filter-reset-dialog__title">Resetezi toate filtrele?</h3>
+      <p class="filter-reset-dialog__text">
+        Atenție! Dacă continui, vei pierde toate filtrele aplicate în acest moment și se vor afișa din nou toate produsele cu valorile implicite.
+      </p>
+      <div class="filter-reset-dialog__actions">
+        <button type="button" class="button button--outline button--sm">Anulează</button>
+        <a href="{{ url_reset_filtre }}" class="button button--primary button--sm">Confirmă resetarea</a>
+      </div>
+    </div>
+  </dialog> {% endcomment %}
+</aside>

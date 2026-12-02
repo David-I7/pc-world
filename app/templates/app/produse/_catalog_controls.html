@@ -1,0 +1,64 @@
+<div class="catalog__controls">
+  <form method="get" class="sort-bar" aria-label="Sortare produse">
+    {% for tag in active_tags %}
+    <input type="hidden" name="tag" value="{{ tag }}" />
+    {% endfor %}
+
+    <div class="sort-bar__group">
+      <label for="sort-col" class="sort-bar__label">Sortează după:</label>
+      <select id="sort-col" name="col" class="sort-bar__select">
+        <option value="">Cele mai noi</option>
+        {% for col_key, col_label in coloane_sortare %}
+        <option
+          value="{{ col_key }}"
+          {% if current_col == col_key%}selected{%endif%}
+        >
+          {{ col_label }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="sort-bar__group">
+      <label for="sort-dir" class="sort-bar__label">Ordine:</label>
+      <select id="sort-dir" name="sort" class="sort-bar__select">
+        <option value="a" {% if current_sort == "a" %}selected{% endif %}>
+          Ascendent
+        </option>
+        <option value="d" {% if current_sort == "d" %}selected{% endif %}>
+          Descendent
+        </option>
+      </select>
+    </div>
+
+    <button type="submit" class="button button--primary button--sm">
+      Aplică
+    </button>
+
+    {% if current_col or current_sort %}
+    <a
+      href="{{ url_reset_sortare }}"
+      class="button button--outline button--sm"
+      >Resetează sortarea</a
+    >
+    {% endif %}
+  </form>
+
+  {% if active_tags_links %}
+  <div class="active-tags" aria-label="Taguri active">
+    <span class="active-tags__label">Filtre active:</span>
+    <div class="active-tags__list">
+      {% for item in active_tags_links %}
+      <a
+        href="{{ item.url_elimina }}"
+        class="active-tag"
+        title="Elimină filtrul {{ item.nume }}"
+      >
+        <span>{{ item.nume }}</span>
+        <span class="active-tag__remove" aria-hidden="true">&times;</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>

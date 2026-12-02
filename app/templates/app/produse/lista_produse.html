@@ -1,21 +1,26 @@
-{% extends "app/baza.html" %}
+{% extends "app/baza.html" %} 
 {% load static %}
 
-{% block title %}{{ titlu_pagina }} | PC World{% endblock %}
+{% block title %} {{ titlu_pagina}} | PC World{% endblock %} 
 
 {% block extra_html_head %}
   <link rel="stylesheet" href="{% static 'css/produse.css' %}" />
-{% endblock %}
+{% endblock %} 
 
 {% block content %}
 <section class="catalog">
   {% if categorie %}
-  <header class="categorie-banner" style="--cat-color: {{ categorie.culoare }};">
+  <header
+    class="categorie-banner"
+    style="--cat-color: {{ categorie.culoare }};"
+  >
     <div class="categorie-banner__info">
       <div class="categorie-banner__title-container">
         {% if categorie.sigla_svg %}
         <div class="categorie-banner__icon-wrap">
-          <span class="categorie-banner__icon" aria-hidden="true">{{ categorie.sigla_svg }}</span>
+          <span class="categorie-banner__icon" aria-hidden="true"
+            >{{ categorie.sigla_svg }}</span
+          >
         </div>
         {% endif %}
         <h2 class="categorie-banner__title">{{ categorie.nume }}</h2>
@@ -34,123 +39,126 @@
   </header>
   {% endif %}
 
-  <div class="catalog__controls">
-    <form method="get" class="sort-bar" aria-label="Sortare produse">
-      {% for tag in active_tags %}
-      <input type="hidden" name="tag" value="{{ tag }}" />
-      {% endfor %}
+  <div class="catalog-body">
+    <div class="catalog-body__left">
+      {% include "app/produse/_catalog_filter.html" %}
+    </div>
+    <div class="catalog-body__right">
+      
+      {% include "app/produse/_catalog_controls.html" %}
 
-      <div class="sort-bar__group">
-        <label for="sort-col" class="sort-bar__label">Sortează după:</label>
-        <select id="sort-col" name="col" class="sort-bar__select">
-          <option value="">Cele mai noi</option>
-          {% for col_key, col_label in coloane_sortare %}
-          <option value="{{ col_key }}" {% if current_col == col_key %}selected{% endif %}>{{ col_label }}</option>
-          {% endfor %}
-        </select>
+      {% if produse_paginate.total > 0 %}
+      <div class="catalog__meta-bar">
+        <p class="catalog__summary">
+          Se afișează produsele între
+          <strong>{{ produse_paginate.start_index }}</strong> și
+          <strong>{{ produse_paginate.end_index }}</strong> din totalul de
+          <strong>{{ produse_paginate.total }}</strong> produse.
+        </p>
+        <nav class="pagination" aria-label="Paginare produse sus">
+          <span class="pagination__info"
+            >Pagina {{ produse_paginate.pagina_curenta }} din {{produse_paginate.numar_total_pagini }}</span
+          >
+          <div class="pagination__actions">
+            {% if produse_paginate.url_pagina_anterioara %}
+            <a
+              href="{{ produse_paginate.url_pagina_anterioara }}"
+              class="button button--icon"
+              title="Pagina anterioară"
+            >
+              {% include "app/icons/arrow_left.html" with size="24" only %}
+            </a>
+            {% else %}
+            <span
+              class="button button--icon pagination__disabled"
+              aria-disabled="true"
+              title="Pagina anterioară"
+            >
+              {% include "app/icons/arrow_left.html" with size="24" only %}
+            </span>
+            {% endif %} 
+            {% if produse_paginate.url_pagina_urmatoare %}
+            <a
+              href="{{ produse_paginate.url_pagina_urmatoare }}"
+              class="button button--icon"
+              title="Pagina următoare"
+            >
+              {% include "app/icons/arrow_right.html" with size="24" only %}
+            </a>
+            {% else %}
+            <span
+              class="button button--icon pagination__disabled"
+              aria-disabled="true"
+              title="Pagina următoare"
+            >
+              {% include "app/icons/arrow_right.html" with size="24" only %}
+            </span>
+            {% endif %}
+          </div>
+        </nav>
       </div>
 
-      <div class="sort-bar__group">
-        <label for="sort-dir" class="sort-bar__label">Ordine:</label>
-        <select id="sort-dir" name="sort" class="sort-bar__select">
-          <option value="a" {% if current_sort == 'a' %}selected{% endif %}>Ascendent</option>
-          <option value="d" {% if current_sort == 'd' %}selected{% endif %}>Descendent</option>
-        </select>
-      </div>
-
-      <button type="submit" class="button button--primary button--sm">Aplică</button>
-
-      {% if current_col or current_sort %}
-      <a href="{{ url_reset_sortare }}" class="button button--outline button--sm">Resetează sortarea</a>
-      {% endif %}
-    </form>
-
-    {% if active_tags_links %}
-    <div class="active-tags" aria-label="Taguri active">
-      <span class="active-tags__label">Filtre active:</span>
-      <div class="active-tags__list">
-        {% for item in active_tags_links %}
-        <a href="{{ item.url_elimina }}" class="active-tag" title="Elimină filtrul {{ item.nume }}">
-          <span>{{ item.nume }}</span>
-          <span class="active-tag__remove" aria-hidden="true">&times;</span>
-        </a>
+      <div class="produse-grid">
+        {% for produs in produse_paginate.produse %} 
+          {% include "app/produse/_card_produs.html" %} 
         {% endfor %}
       </div>
+
+      <div class="catalog__meta-bar catalog__meta-bar--bottom">
+        <nav class="pagination" aria-label="Paginare produse jos">
+          <span class="pagination__info"
+            >Pagina {{ produse_paginate.pagina_curenta }} din {{ produse_paginate.numar_total_pagini }}</span
+          >
+          <div class="pagination__actions">
+            {% if produse_paginate.url_pagina_anterioara %}
+            <a
+              href="{{ produse_paginate.url_pagina_anterioara }}"
+              class="button button--icon"
+              title="Pagina anterioară"
+            >
+              {% include "app/icons/arrow_left.html" with size="24" only %}
+            </a>
+            {% else %}
+            <span
+              class="button button--icon pagination__disabled"
+              aria-disabled="true"
+              title="Pagina anterioară"
+            >
+              {% include "app/icons/arrow_left.html" with size="24" only %}
+            </span>
+            {% endif %} 
+            {% if produse_paginate.url_pagina_urmatoare %}
+            <a
+              href="{{ produse_paginate.url_pagina_urmatoare }}"
+              class="button button--icon"
+              title="Pagina următoare"
+            >
+              {% include "app/icons/arrow_right.html" with size="24" only %}
+            </a>
+            {% else %}
+            <span
+              class="button button--icon pagination__disabled"
+              aria-disabled="true"
+              title="Pagina următoare"
+            >
+              {% include "app/icons/arrow_right.html" with size="24" only %}
+            </span>
+            {% endif %}
+          </div>
+        </nav>
+      </div>
+      {% else %}
+      <div class="catalog__empty">
+        <h2>Nu au fost găsite produse</h2>
+        <p>
+          Încearcă să elimini o parte din filtre sau taguri active
+        </p>
+        <a href="{{ request.path }}" class="button button--primary button--sm"
+          >Resetează filtrele</a
+        >
+      </div>
+      {% endif %}
     </div>
-    {% endif %}
   </div>
-
-  {% if produse_paginate.total > 0 %}
-  <div class="catalog__meta-bar">
-    <p class="catalog__summary">
-      Se afișează produsele între <strong>{{ produse_paginate.start_index }}</strong> și <strong>{{ produse_paginate.end_index }}</strong> din totalul de <strong>{{ produse_paginate.total }}</strong> produse.
-    </p>
-    <nav class="pagination" aria-label="Paginare produse sus">
-      <span class="pagination__info">Pagina {{ produse_paginate.pagina_curenta }} din {{ produse_paginate.numar_total_pagini }}</span>
-      <div class="pagination__actions">
-        {% if produse_paginate.url_pagina_anterioara %}
-        <a href="{{ produse_paginate.url_pagina_anterioara }}" class="button button--icon" title="Pagina anterioară">
-          {% include "app/icons/arrow_left.html" with size="24" only %}  
-        </a>
-        {% else %}
-        <span class="button button--icon pagination__disabled" aria-disabled="true" title="Pagina anterioară">
-          {% include "app/icons/arrow_left.html" with size="24" only %}
-        </span>
-        {% endif %}
-
-        {% if produse_paginate.url_pagina_urmatoare %}
-        <a href="{{ produse_paginate.url_pagina_urmatoare }}" class="button button--icon" title="Pagina următoare">
-          {% include "app/icons/arrow_right.html" with size="24" only %}
-        </a>
-        {% else %}
-        <span class="button button--icon pagination__disabled" aria-disabled="true" title="Pagina următoare">
-          {% include "app/icons/arrow_right.html" with size="24" only %}
-        </span>
-        {% endif %}
-      </div>
-    </nav>
-  </div>
-
-  <div class="produse-grid">
-    {% for produs in produse_paginate.produse %}
-      {% include "app/produse/_card_produs.html" %}
-    {% endfor %}
-  </div>
-
-  <div class="catalog__meta-bar catalog__meta-bar--bottom">
-    <nav class="pagination" aria-label="Paginare produse jos">
-      <span class="pagination__info">Pagina {{ produse_paginate.pagina_curenta }} din {{ produse_paginate.numar_total_pagini }}</span>
-      <div class="pagination__actions">
-        {% if produse_paginate.url_pagina_anterioara %}
-        <a href="{{ produse_paginate.url_pagina_anterioara }}" class="button button--icon" title="Pagina anterioară">
-          {% include "app/icons/arrow_left.html" with size="24" only %}  
-        </a>
-        {% else %}
-        <span class="button button--icon pagination__disabled" aria-disabled="true" title="Pagina anterioară">
-          {% include "app/icons/arrow_left.html" with size="24" only %}
-        </span>
-        {% endif %}
-
-        {% if produse_paginate.url_pagina_urmatoare %}
-        <a href="{{ produse_paginate.url_pagina_urmatoare }}" class="button button--icon" title="Pagina următoare">
-          {% include "app/icons/arrow_right.html" with size="24" only %}
-        </a>
-        {% else %}
-        <span class="button button--icon pagination__disabled" aria-disabled="true" title="Pagina următoare">
-          {% include "app/icons/arrow_right.html" with size="24" only %}
-        </span>
-        {% endif %}
-      </div>
-    </nav>
-  </div>
-  {% else %}
-  <div class="catalog__empty">
-    <h2>Nu au fost găsite produse</h2>
-    <p>Încearcă să elimini o parte din tagurile active sau revino la lista completă.</p>
-    {% if active_tags %}
-    <a href="{{ request.path }}" class="button button--primary button--sm">Resetează filtrele</a>
-    {% endif %}
-  </div>
-  {% endif %}
 </section>
 {% endblock %}

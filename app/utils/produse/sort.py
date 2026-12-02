@@ -23,7 +23,7 @@ COLOANE_SORTARE_PROCESOR = COLOANE_SORTARE_COMUNE + [
     ('frecventa', 'Frecvență'),
 ]
 
-def parseaza_sortare_produse(request:HttpRequest,coloane_sortare:list[tuple[str,str]]):
+def proceseaza_sortare(request:HttpRequest,coloane_sortare:list[tuple[str,str]]):
     allowed_cols = {col_key for col_key, _ in coloane_sortare}
     current_col = request.GET.get('col', '').strip()
     current_sort = request.GET.get('sort', '').strip().lower()
